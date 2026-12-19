@@ -56,7 +56,8 @@
 - Three.js 内联，禁 CDN、禁构建工具、禁 npm 依赖
 - 移动端可点触，`devicePixelRatio` 上限 1.5
 - 距离相机 > 60m 的背景建筑自动切低模（去掉窗格/檐口构件）
-- 代码结构必须预留：`scene.js` / `interior.js` / `data.js` / `achievements.js` / `main.js` / `state.js` / `viewmodel.js` / `rumor.js`
+- 代码结构必须预留：`scene.js` / `interior.js` / `data.js` / `achievements.js` / `main.js` / `state_hidden.js` / `viewmodel.js` / `seats.js` / `rumor.js`
+- **`seats.js` 只做三件事**：① 出大事席（按 `01` §2.3 的 9 条写死）② 从 6 席池按倾向抽 2 席（1 同系 + 1 异系，规则见 `02` §3.2）③ 处理闭门跳时（单次 ≤3 年，跳完必须到场一年才能再跳）。**不许自己发明抽取权重**
 - **`HiddenState` 与 `ViewModel` 必须分文件**。`viewmodel.js` 里加一条断言：`if ('stance' in view || 'trust' in view) throw`。UI 目录任何文件 import `HiddenState` 即报错——靠结构保证，不靠自觉
 - **不许写任何网络请求代码**（`fetch` / `XMLHttpRequest` / `WebSocket` 一律禁止）
 
